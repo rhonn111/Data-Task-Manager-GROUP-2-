@@ -1,3 +1,39 @@
+:root {
+  --bg-page: #f4f6f9;
+  --bg-card: #ffffff;
+  --bg-item: #f8fafc;
+  --bg-input: #ffffff;
+  --bg-ghost: #f1f5f9;
+  --bg-tab-active: #eff6ff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-ghost: #334155;
+  --border-color: #e2e8f0;
+  --border-input: #cbd5e1;
+  --border-tab-active: #bfdbfe;
+  --primary: #2563eb;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #0f172a;
+    --bg-card: #1e293b;
+    --bg-item: #0f172a;
+    --bg-input: #0f172a;
+    --bg-ghost: #334155;
+    --bg-tab-active: rgba(59, 130, 246, 0.18);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-ghost: #e2e8f0;
+    --border-color: #334155;
+    --border-input: #475569;
+    --border-tab-active: #3b82f6;
+    --primary: #3b82f6;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,8 +42,8 @@
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #f4f6f9;
-  color: #1e293b;
+  background-color: var(--bg-page);
+  color: var(--text-main);
   min-height: 100vh;
 }
 
@@ -28,11 +64,11 @@ body {
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 36px 28px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--shadow);
 }
 
 .start-card {
@@ -47,7 +83,7 @@ body {
 }
 
 .start-card p {
-  color: #64748b;
+  color: var(--text-muted);
   margin-bottom: 24px;
 }
 
@@ -55,11 +91,11 @@ body {
   width: 100%;
   max-width: 640px;
   margin-top: 24px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--shadow);
 }
 
 .app-header {
@@ -75,7 +111,7 @@ body {
 }
 
 .subtitle {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.9rem;
   margin-top: 2px;
 }
@@ -90,13 +126,19 @@ body {
   flex: 1;
   padding: 11px 14px;
   font-size: 1rem;
-  border: 1px solid #cbd5e1;
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-input);
   border-radius: 8px;
   outline: none;
 }
 
+.add-task-form input::placeholder {
+  color: var(--text-muted);
+}
+
 .add-task-form input:focus {
-  border-color: #2563eb;
+  border-color: var(--primary);
 }
 
 .btn {
@@ -114,13 +156,13 @@ body {
 }
 
 .btn-primary {
-  background-color: #2563eb;
+  background-color: var(--primary);
   color: #ffffff;
 }
 
 .btn-ghost {
-  background-color: #f1f5f9;
-  color: #334155;
+  background-color: var(--bg-ghost);
+  color: var(--text-ghost);
   padding: 8px 12px;
   font-size: 0.85rem;
 }
@@ -133,8 +175,8 @@ body {
 }
 
 .btn-done:disabled {
-  background-color: #cbd5e1;
-  color: #475569;
+  background-color: var(--bg-ghost);
+  color: var(--text-muted);
   cursor: default;
 }
 
@@ -148,7 +190,7 @@ body {
 .tabs {
   display: flex;
   gap: 8px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-color);
   padding-bottom: 12px;
   margin-bottom: 16px;
 }
@@ -160,14 +202,14 @@ body {
   padding: 8px 14px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
 }
 
 .tab-btn.active {
-  background-color: #eff6ff;
-  color: #2563eb;
-  border-color: #bfdbfe;
+  background-color: var(--bg-tab-active);
+  color: var(--primary);
+  border-color: var(--border-tab-active);
 }
 
 .task-list {
@@ -183,9 +225,9 @@ body {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
-  background-color: #f8fafc;
+  background-color: var(--bg-item);
 }
 
 .task-title {
@@ -195,7 +237,7 @@ body {
 
 .task-item.done .task-title {
   text-decoration: line-through;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .task-actions {
@@ -206,7 +248,7 @@ body {
 
 .empty-message {
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
   padding: 24px 12px;
   font-size: 0.95rem;
 }
